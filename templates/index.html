@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flow Sense | Traffic Intelligence</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='incidents.css') }}">
+</head>
+<body>
+<main>
+  <nav><div class="brand"><span>◉</span> FLOW SENSE</div><div class="status">● SYSTEM READY</div></nav>
+  <section class="hero"><p class="eyebrow">TRAFFIC INTELLIGENCE PLATFORM</p><h1>See the road.<br><em>Understand the flow.</em></h1><p class="intro">One analysis pipeline for wrong-way driving, illegal parking, and emergency-vehicle priority.</p></section>
+  <section class="grid">
+    <form id="analyse-form" class="panel">
+      <h2>Analyse a traffic feed</h2><p class="muted">Upload a recorded camera video. Flow Sense returns an annotated video and event report.</p>
+      <label class="dropzone" for="video"><input id="video" name="video" type="file" accept="video/*" required><b>Choose video</b><span id="file-name">MP4, AVI, MOV, MKV or WEBM · max 500 MB</span></label>
+      <div class="settings"><label>Expected traffic direction<select name="expected_direction"><option value="down">Downward</option><option value="up">Upward</option></select></label><label>Parking threshold<select name="stationary_seconds"><option value="8">8 seconds</option><option value="12" selected>12 seconds</option><option value="20">20 seconds</option></select></label></div>
+      <button type="submit">Run integrated analysis <span>→</span></button><p id="message" class="message"></p>
+    </form>
+    <aside class="panel modules"><p class="eyebrow">ACTIVE MODULES</p><div><i class="red"></i><b>Wrong-way detection</b><small>Tracking + direction-rule crossing</small></div><div><i class="amber"></i><b>Illegal parking</b><small>Stationary vehicle threshold</small></div><div><i class="blue"></i><b>Emergency priority</b><small>Custom emergency-class model support</small></div></aside>
+  </section>
+  <section id="result" hidden><div class="result-head"><p class="eyebrow">ANALYSIS COMPLETE</p><h2>Incident report</h2></div><div id="metrics" class="metrics"></div><h3>Uploaded traffic video</h3><video id="processed-video" controls playsinline></video><p class="note">This is your original upload, preserved for reliable browser playback. The incident evidence below is annotated with the exact detection frame.</p><div id="incidents" class="incidents"></div><p class="note">Emergency labels require a model trained with ambulance, police, or fire-truck classes. Set <code>FLOWSENSE_MODEL</code> to use one.</p></section>
+</main><script src="{{ url_for('static', filename='app.js') }}"></script></body></html>
