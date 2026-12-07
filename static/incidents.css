@@ -1,0 +1,9 @@
+#result h3 { margin: 30px 0 12px; font-size: 16px; }
+.incident-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.incident { overflow: hidden; border: 1px solid #294938; border-radius: 10px; background: #0a1813; }
+.incident img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.incident div { padding: 11px; }
+.incident b { display: block; font-size: 13px; }
+.incident span, .empty { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.empty { grid-column: 1 / -1; padding: 18px; background: #0a1813; border-radius: 8px; }
+@media (max-width: 720px) { .incident-grid { grid-template-columns: 1fr; } }
